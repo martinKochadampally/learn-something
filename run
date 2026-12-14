@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+
+for command in uv npm; do
+    if ! command -v "$command" >/dev/null 2>&1; then
+        printf 'Install %s before running Learn Something.\n' "$command" >&2
+        exit 1
+    fi
+done
+
+uv sync --project backend --locked --no-editable
+npm --prefix frontend ci
+npm --prefix frontend run build
+exec ./frontend/launch "$@"

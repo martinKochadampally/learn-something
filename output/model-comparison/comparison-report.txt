@@ -1,0 +1,25 @@
+Learn Something: development-response comparison
+
+Method: three historical frontend-planning user prompts, replayed to deepseek-flash with a shared written summary of the terminal frontend requirements. Prompts 2 and 3 also specify the student chose C++20. Original responses were retrieved from the Codex chat Plan the Codex-like frontend. The original implementation-plan summary was checked alongside docs/archive/terminal-frontend-plan.md (a later archived version, not a frozen original).
+
+Original model attribution: the author reports GPT-6.1 Sol and Astra during development. The retrieved turn data does not identify which model produced each selected response. Do not label a row as a verified Sol-versus-Flash or Astra-versus-Flash comparison.
+
+Scoring: AI-assisted qualitative assessment, requiring student review. One overall usefulness/fit rating per answer: 1 unusable, 2 major problems, 3 useful with substantial revision, 4 useful with minor changes, 5 directly useful for this planning task. These are NOT student-assigned scores or a controlled model benchmark.
+
+Task | Original workflow | DeepSeek Flash | DeepSeek response seconds
+1. what language should this be implemented in> | 5/5 | 4/5 | 4.97
+Both recommend Python with Textual and preserve the reviewed import plan. The original is more focused on the existing application; DeepSeek adds optional storage/framework choices.
+
+2. Lets do this in C++ | 5/5 | 3/5 | 20.84
+Both retain Python behind a C++ frontend. The original gives a focused FTXUI/CMake and stdio-worker design. DeepSeek expands into sockets, many RPC methods, and generic review claiming, rather than clearly describing spaced practice.
+
+3. Creat an implementation plan and try to use patterns and good practices where possible | 4/5 | 3/5 | 42.76
+The original summary and archived plan describe milestones, Adapter/Command/RAII, exact preview application, and recovery. DeepSeek supplies detailed milestones but proposes SQLite without evidence it is needed, treats reviews generically, and incorrectly says Class is a C++ keyword: class is the keyword; Class is legal.
+
+Conclusion: both approaches suggested workable architectures. The original workflow was more closely tailored to the existing repository. DeepSeek could likely help with planning, but its longer proposals would require pruning and correction. This comparison cannot establish a pure model-capability advantage or development-time savings.
+
+Limitations: different repository/tool access and context; original per-turn model unknown; one sample per prompt; original outputs are historical and one plan evolved; no alternative implementation was built or tested; ratings were produced by AI and need student review. API times include request overhead and generation. Historical turn durations include tool work and are not comparable, so no speed winner is reported.
+
+Execution: an initial context-summary trial omitted the terminal constraint and was excluded. A corrected trial at 1,800 output tokens exhausted its budget on two prompts before producing an answer; saved in limited-token-attempt.json. The final trial used 8,192 output tokens and all three responses finished normally. Raw final prompts, context, responses, model identifiers, timings, and usage are in responses.json.
+
+Student next step: read both answers, accept or revise the ratings, and confirm the conclusion before presenting this as your manual evaluation.
