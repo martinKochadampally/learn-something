@@ -7,7 +7,15 @@ authors = [
     { name = "Martin Kochadampally", email = "kochadampally05@outlook.com" }
 ]
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2,<3", "pydantic-settings>=2,<3", "pypdf>=5", "python-pptx>=1.0"]
+dependencies = [
+    "langchain-deepseek>=1.2.1",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.8",
+    "pydantic>=2,<3",
+    "pydantic-settings>=2,<3",
+    "pypdf>=5",
+    "python-pptx>=1.0",
+]
 
 [project.scripts]
 backend = "backend:main"

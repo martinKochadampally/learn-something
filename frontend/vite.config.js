@@ -1,0 +1,14 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: {
+    host: '127.0.0.1',
+    proxy: {
+      // Keep the browser's Host so the backend can verify the Origin.
+      '/api': { target: 'http://127.0.0.1:8765', changeOrigin: false },
+    },
+  },
+});

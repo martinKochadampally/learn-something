@@ -1,0 +1,20 @@
+[
+  {
+    "id": "01a26864-9fe2-7811-ac48-68cbf11b4c47",
+    "prompt": "what language should this be implemented in>",
+    "original": "**Python with Textual.** Your backend is already Python, and Textual fits the keyboard-driven terminal UI you’ve planned. It can handle the Courses → Classes → Chat screens, editable course settings, slash commands, and import previews.\n\nKeeping both in Python lets the UI call the existing backend operations directly. For `/upload`, it can hold the exact import plan in memory, show its diff, and apply it after confirmation. The existing `llm-wiki` commands can share those same operations.\n\nI’d ship it as `llm-wiki tui` in the existing Python package.",
+    "original_seconds": 3.328
+  },
+  {
+    "id": "01a26865-b0ea-7ef1-ad14-ed7574517867",
+    "prompt": "Lets do this in C++",
+    "original": "Let’s use **C++20 with FTXUI and CMake** for the terminal frontend, and keep the existing Python backend. FTXUI gives us keyboard-driven menus, input fields, and dialogs for the **Courses → Classes → Chat** flow. [FTXUI documentation](https://arthursonzogni.github.io/FTXUI/)\n\nThe C++ app would start a local Python worker and exchange JSON over stdin and stdout. C++ would handle navigation, the chat composer, and slash commands. Python would handle course creation, file imports, tutoring, and the course-wide review queue.\n\nA long-lived worker matters for `/upload`: Python can keep the exact import plan in memory while C++ displays the diff. When the student confirms, Python applies that plan without compiling the file again. The same flow can preview the first import and let students edit the generated course name and teaching instructions before saving.\n\nThe first milestone is to create a course from one lecture file, open two class chats, and switch between them without losing either conversation. **This is a planning update only. No files were changed.**",
+    "original_seconds": 11.262
+  },
+  {
+    "id": "01a26866-f424-7d51-a79d-b37f94ca5f0a",
+    "prompt": "Creat an implementation plan and try to use patterns and good practices where possible",
+    "original": "Created the [frontend implementation plan](/Users/martin/Desktop/learn-something/FRONTEND_IMPLEMENTATION_PLAN.md). It breaks the work into five milestones, each with acceptance checks.\n\nThe plan covers the C++20 terminal UI, the local Python worker, and the **Courses → Classes → Chat** flow. It includes editable, model-generated course names and teaching instructions, independent class chats, a course-wide review queue, and `/upload` previews that apply the exact changes the student reviewed.\n\nIt uses the **Adapter pattern** for the C++–Python boundary, the **Command pattern** so menus and slash commands share handlers, and **RAII** for subprocess and terminal cleanup. It also specifies how to preserve existing wikis and verify recovery after interrupted operations.\n\nOnly the planning document was added. No application code was changed.",
+    "original_seconds": 85.923
+  }
+]

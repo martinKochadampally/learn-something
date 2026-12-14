@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+python="$repo/backend/.venv/bin/python"
+static="$repo/frontend/dist"
+
+if [ ! -x "$python" ]; then
+    printf '%s\n' 'Install the backend with uv sync --project backend --locked --no-editable.' >&2
+    exit 1
+fi
+
+if [ "${1:-}" = "--dev" ]; then
+    shift
+elif [ "${1:-}" != "--help" ] && [ ! -f "$static/index.html" ]; then
+    printf '%s\n' 'Build the frontend with npm --prefix frontend ci and npm --prefix frontend run build.' >&2
+    exit 1
+fi
+
+cd "$repo"
+export PYTHONPATH="$repo/backend/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "$python" -m backend.web --static "$static" "$@"

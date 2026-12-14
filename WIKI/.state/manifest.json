@@ -1,0 +1,1153 @@
+{
+  "revision": 5,
+  "pages": {
+    "concept-tree-search": {
+      "id": "concept-tree-search",
+      "type": "Study Concept",
+      "title": "Tree Search",
+      "description": "Superimposing a search tree over the state space graph to find a path from the initial state to a goal state.",
+      "paragraphs": [
+        {
+          "text": "Tree search superimposes a search tree over the state space graph to find a path from the initial state to the goal state, with the core question being which frontier node to expand next.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-3"
+            }
+          ]
+        },
+        {
+          "text": "Search nodes carry STATE, PARENT, ACTION (applied at the parent to generate the node), and PATH-COST (total cost from the initial state to the node).",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-4"
+            }
+          ]
+        },
+        {
+          "text": "Search proceeds by returning a popped node if its state is a goal state, and otherwise generating child nodes and adding them to the frontier.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-4"
+            }
+          ]
+        },
+        {
+          "text": "The frontier is managed as a queue supporting IS-EMPTY, POP, TOP, and ADD operations.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-6"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-best-first-search",
+        "concept-uninformed-search"
+      ],
+      "path": "wiki/search-algorithms/concept-tree-search.md"
+    },
+    "concept-best-first-search": {
+      "id": "concept-best-first-search",
+      "type": "Study Concept",
+      "title": "Best-First Search",
+      "description": "A general search algorithm whose queue variant determines the exploration order.",
+      "paragraphs": [
+        {
+          "text": "Best-first search can implement breadth-first search with a FIFO queue or depth-first search with a LIFO queue.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-5"
+            },
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-8"
+            },
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-7"
+            }
+          ]
+        },
+        {
+          "text": "Three kinds of queues are used: a priority queue pops the node with minimum cost, a FIFO queue pops the first added node (used in BFS), and a LIFO queue pops the most recently added node (used in DFS).",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-6"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-uninformed-search",
+        "concept-breadth-first-search",
+        "concept-depth-first-search"
+      ],
+      "path": "wiki/search-algorithms/concept-best-first-search.md"
+    },
+    "concept-uninformed-search": {
+      "id": "concept-uninformed-search",
+      "type": "Study Concept",
+      "title": "Uninformed Search",
+      "description": "Searching for a solution with no clue about how close a state is to the goal.",
+      "paragraphs": [
+        {
+          "text": "Uninformed search seeks a solution with no clue about the goal, and thus no estimate of how close a state is to the goal.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-1"
+            },
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-13"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-best-first-search",
+        "concept-breadth-first-search",
+        "concept-depth-first-search"
+      ],
+      "path": "wiki/search-algorithms/concept-uninformed-search.md"
+    },
+    "concept-breadth-first-search": {
+      "id": "concept-breadth-first-search",
+      "type": "Study Concept",
+      "title": "Breadth-First Search",
+      "description": "Expanding the root first, then all successors level by level using a FIFO queue.",
+      "paragraphs": [
+        {
+          "text": "BFS expands the root first, then all its successors, next their successors, and so on, making it a systematic search.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-13"
+            }
+          ]
+        },
+        {
+          "text": "BFS is complete even when the state space is infinite and always finds a solution with a minimum number of actions.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-13"
+            }
+          ]
+        },
+        {
+          "text": "When no solution exists, BFS cannot detect it: in an infinite state space it will execute forever without telling that no solution exists.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-14"
+            }
+          ]
+        },
+        {
+          "text": "The BFS algorithm uses a FIFO queue and adopts early goal test, testing as soon as a node is generated.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-15"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-best-first-search",
+        "concept-depth-first-search",
+        "concept-iterative-deepening-search"
+      ],
+      "path": "wiki/search-algorithms/concept-breadth-first-search.md"
+    },
+    "concept-depth-first-search": {
+      "id": "concept-depth-first-search",
+      "type": "Study Concept",
+      "title": "Depth-First Search",
+      "description": "Expanding the deepest node in the frontier first, with trade-offs in optimality, efficiency, and completeness.",
+      "paragraphs": [
+        {
+          "text": "DFS expands the deepest node in the frontier first.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-21"
+            }
+          ]
+        },
+        {
+          "text": "DFS is not optimal: it returns the first solution it finds, even if that solution is not the cheapest.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-22"
+            }
+          ]
+        },
+        {
+          "text": "DFS may expand the same state many times via different paths and may get stuck in an infinite loop in a cyclic state space, so each node should be checked for cycles.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-23"
+            },
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-24"
+            }
+          ]
+        },
+        {
+          "text": "DFS can be incomplete because it can go down an infinite path forever.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-25"
+            }
+          ]
+        },
+        {
+          "text": "DFS remains attractive because it needs no table of reached nodes and keeps a small frontier.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-26"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-best-first-search",
+        "concept-depth-limited-search",
+        "concept-iterative-deepening-search"
+      ],
+      "path": "wiki/search-algorithms/concept-depth-first-search.md"
+    },
+    "concept-depth-limited-search": {
+      "id": "concept-depth-limited-search",
+      "type": "Study Concept",
+      "title": "Depth-Limited Search",
+      "description": "A depth-bounded variant of search used to address DFS running down infinite paths.",
+      "paragraphs": [
+        {
+          "text": "Depth-limited search bounds how deep nodes are expanded, leaving deeper nodes unexpanded as a strategy to address DFS going down infinite paths.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-27"
+            },
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-28"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-depth-first-search",
+        "concept-iterative-deepening-search"
+      ],
+      "path": "wiki/search-algorithms/concept-depth-limited-search.md"
+    },
+    "concept-iterative-deepening-search": {
+      "id": "concept-iterative-deepening-search",
+      "type": "Study Concept",
+      "title": "Iterative Deepening Search",
+      "description": "A search that combines the benefits of DFS and BFS by repeatedly running depth-limited searches.",
+      "paragraphs": [
+        {
+          "text": "Iterative deepening search combines the benefits of DFS and BFS.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-29"
+            }
+          ]
+        },
+        {
+          "text": "Depth-limited search, stepped through by IDS, returns a goal state if found and failure if it has exhausted all nodes and is certain no solution exists.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-30"
+            }
+          ]
+        },
+        {
+          "text": "When the goal is found at depth d, bottom-level nodes are generated once and next-to-bottom-level nodes twice; when no goal exists in a finite state space, time and memory behavior is the same as BFS.",
+          "evidence": [
+            {
+              "source": "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86",
+              "id": "72c7defd0d824fdf-31"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-depth-limited-search",
+        "concept-depth-first-search",
+        "concept-breadth-first-search"
+      ],
+      "path": "wiki/search-algorithms/concept-iterative-deepening-search.md"
+    },
+    "concept-backtracking-search": {
+      "id": "concept-backtracking-search",
+      "type": "Study Concept",
+      "title": "Backtracking Search",
+      "description": "Extending partial CSP assignments to full solutions through recursive depth-limited variable assignment.",
+      "paragraphs": [
+        {
+          "text": "Constraint propagation often ends with partial solutions, and backtracking search extends them to full solutions by solving a CSP with depth-limited search in which any value can be assigned to any variable at depth 1.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-2"
+            }
+          ]
+        },
+        {
+          "text": "CSP assignments are commutative, so the order of applying a given set of actions does not matter and only a single variable need be considered at each node; at the root one chooses between assigning one variable or another, not between orders of assignment.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-3"
+            }
+          ]
+        },
+        {
+          "text": "The backtracking algorithm tries to extend a partial assignment into a solution via a recursive call in which another unassigned variable is considered, typically after inference steps such as arc- or path-consistency or forward checking that return reduced domains.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-4"
+            },
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-5"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-depth-limited-search",
+        "concept-forward-checking",
+        "concept-mrv-heuristic"
+      ],
+      "path": "wiki/constraint-satisfaction-problems/concept-backtracking-search.md"
+    },
+    "concept-mrv-heuristic": {
+      "id": "concept-mrv-heuristic",
+      "type": "Study Concept",
+      "title": "Minimum-Remaining-Values (MRV) Heuristic",
+      "description": "Choosing the variable with the fewest legal values left, with the degree heuristic as tie-breaker.",
+      "paragraphs": [
+        {
+          "text": "The minimum-remaining-values (MRV) heuristic chooses the variable with the fewest legal values, also called the most-constrained-variable or fail-first heuristic; if some variable has no legal values left, it is selected, and MRV performs better than random or static orderings.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-7"
+            }
+          ]
+        },
+        {
+          "text": "The degree heuristic is used as a tie-breaker for MRV or at the start of search, since choosing a variable order is not solved by any single optimal rule.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-6"
+            },
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-7"
+            }
+          ]
+        },
+        {
+          "text": "Variable ordering follows fail-first (fewer successful assignments to backtrack over), while value ordering follows fail-last, since only one solution is needed and it makes sense to try the most likely values first; the least-constraining-value heuristic chooses the value ruling out the fewest choices for neighbors, creating maximum room for later assignments.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-8"
+            },
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-9"
+            }
+          ]
+        },
+        {
+          "text": "Combining MRV with forward checking makes search more effective, and the combination can solve the 1000-queen problem.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-12"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-backtracking-search",
+        "concept-forward-checking"
+      ],
+      "path": "wiki/constraint-satisfaction-problems/concept-mrv-heuristic.md"
+    },
+    "concept-forward-checking": {
+      "id": "concept-forward-checking",
+      "type": "Study Concept",
+      "title": "Forward Checking",
+      "description": "Inference that reduces neighboring variable domains after each new assignment during backtracking.",
+      "paragraphs": [
+        {
+          "text": "Forward checking is an inference step in which every new variable assignment opens the door for new domain reductions on neighboring variables.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-10"
+            }
+          ]
+        },
+        {
+          "text": "In backtracking with forward checking, assigning a color deletes that color from the domains of adjacent unassigned variables; a variable left with a single value is then forced, and an empty domain signals that the assignment fails.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-11"
+            }
+          ]
+        },
+        {
+          "text": "Search becomes more effective when forward checking is combined with MRV, and the combination can solve the 1000-queen problem.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-12"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-backtracking-search",
+        "concept-mrv-heuristic"
+      ],
+      "path": "wiki/constraint-satisfaction-problems/concept-forward-checking.md"
+    },
+    "concept-local-search-csp": {
+      "id": "concept-local-search-csp",
+      "type": "Study Concept",
+      "title": "Local Search for CSPs",
+      "description": "Complete-assignment search that changes one variable value at a time, guided by the min-conflicts heuristic.",
+      "paragraphs": [
+        {
+          "text": "In local search for CSPs every state corresponds to a complete assignment and search changes the value of one variable at a time.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-13"
+            }
+          ]
+        },
+        {
+          "text": "The min-conflicts heuristic starts with a complete assignment, randomly chooses a conflicted variable, and selects the value that results in the least conflicts with other variables; it has been applied to problems such as the 8-queen puzzle.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-13"
+            },
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-14"
+            },
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-15"
+            }
+          ]
+        },
+        {
+          "text": "Min-conflicts is also effective on hard problems such as observation scheduling for the Hubble Space Telescope, and local search is applicable online, for example repairing an airline's weekly schedule in the advent of bad weather.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-16"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-backtracking-search"
+      ],
+      "path": "wiki/constraint-satisfaction-problems/concept-local-search-csp.md"
+    },
+    "concept-csp-structure": {
+      "id": "concept-csp-structure",
+      "type": "Study Concept",
+      "title": "Structure of CSP Problems",
+      "description": "Exploiting independent subproblems, tree structure, cutset conditioning, and tree decomposition to solve CSPs efficiently.",
+      "paragraphs": [
+        {
+          "text": "Independent subproblems are the connected components of the constraint graph, and each subproblem can be solved independently.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-17"
+            }
+          ]
+        },
+        {
+          "text": "When the constraint graph is a tree, a tree CSP solver generates a topological order of the variables (picking any variable as root), visits variables in reverse order, then visits them in topological order again to assign values sequentially.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-18"
+            },
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-19"
+            }
+          ]
+        },
+        {
+          "text": "Cutset conditioning reduces a constraint graph to a tree or forest by assigning values to some variables and removing those nodes.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-20"
+            }
+          ]
+        },
+        {
+          "text": "Tree decomposition transforms the constraint graph into a tree whose nodes each consist of a set of variables, with all variables and constraints represented and each variable required to take the same value everywhere it appears; the CSP tree solver then moves from one tree node to the next in some topological order.",
+          "evidence": [
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-21"
+            },
+            {
+              "source": "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997",
+              "id": "f0fe0d2e0d16935a-22"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-backtracking-search"
+      ],
+      "path": "wiki/constraint-satisfaction-problems/concept-csp-structure.md"
+    },
+    "concept-gibbs-sampling": {
+      "id": "concept-gibbs-sampling",
+      "type": "Study Concept",
+      "title": "Gibbs Sampling",
+      "description": "A Markov chain Monte Carlo method that randomly walks along the Markov chain induced by a Bayes net to estimate a posterior distribution.",
+      "paragraphs": [
+        {
+          "text": "Gibbs sampling is essentially a random walk along the induced Markov chain, with each step resampling a nonevidence variable conditioned on the Markov blanket.",
+          "evidence": [
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-3"
+            }
+          ]
+        },
+        {
+          "text": "The stationary distribution of the Gibbs sampling process is exactly the posterior distribution for the nonevidence variables conditioned on the evidence.",
+          "evidence": [
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-4"
+            }
+          ]
+        },
+        {
+          "text": "The transition kernel that defines the Gibbs sampling Markov chain can be specified explicitly, which underlies the proof of its correctness.",
+          "evidence": [
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-5"
+            },
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-6"
+            },
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-7"
+            },
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-8"
+            }
+          ]
+        },
+        {
+          "text": "On the car insurance network, Gibbs sampling is expected to outperform likelihood weighting when the evidence is downstream in the Bayes net.",
+          "evidence": [
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-11"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-stationary-distribution"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-gibbs-sampling.md"
+    },
+    "concept-stationary-distribution": {
+      "id": "concept-stationary-distribution",
+      "type": "Study Concept",
+      "title": "Stationary Distribution",
+      "description": "The probability inflow of each state equaling its outflow, found by solving a reduced linear system or given by Gibbs sampling's target posterior.",
+      "paragraphs": [
+        {
+          "text": "For a small state space such as the sprinkler network, the stationary distribution can be found by requiring that each state's probability outflow equals its probability inflow, then solving the resulting linear system after removing one redundant equation because the system must be in exactly one of its states.",
+          "evidence": [
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-9"
+            }
+          ]
+        },
+        {
+          "text": "Solving the linear system directly is only possible when the state space is small.",
+          "evidence": [
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-9"
+            }
+          ]
+        },
+        {
+          "text": "Once the stationary distribution is known, it can be used to answer a query under the given evidence.",
+          "evidence": [
+            {
+              "source": "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6",
+              "id": "5cb6a70ea1c586a2-10"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-gibbs-sampling"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-stationary-distribution.md"
+    },
+    "concept-recursive-filtering": {
+      "id": "concept-recursive-filtering",
+      "type": "Study Concept",
+      "title": "Recursive Filtering",
+      "description": "Maintaining and updating a posterior state estimate on the fly through prediction and evidence update, without revisiting the full history.",
+      "paragraphs": [
+        {
+          "text": "Filtering computes the posterior distribution over the current state given all evidence to date, for example the probability of rain today given all umbrella observations made so far; prediction instead computes the posterior over a future state, such as rain three days from now.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-3"
+            }
+          ]
+        },
+        {
+          "text": "To be efficient enough for real-time use, a filtering algorithm maintains the current state estimate and updates it on the fly rather than going back over the entire history, i.e. it performs recursive estimation consisting of a prediction step, an update step, and a normalizing constant.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-5"
+            }
+          ]
+        },
+        {
+          "text": "The update step incorporates the sensor model to turn the prior estimate into the posterior estimate, normalized by a constant.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-6"
+            },
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-7"
+            }
+          ]
+        },
+        {
+          "text": "The prediction step is computed from the transition model, which is a first-order Markov process.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-7"
+            }
+          ]
+        },
+        {
+          "text": "State tracking via this recursion is described as a 'forward' message that begins from an initial prior estimate.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-8"
+            }
+          ]
+        },
+        {
+          "text": "In the umbrella world example, no observation is made on day 0; on day 1, upon the umbrella appearing, the algorithm first computes a prior estimate by prediction and then updates with the observation, and the same prediction-then-update cycle continues on day 2.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-9"
+            },
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-10"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-state-prediction",
+        "concept-smoothing",
+        "concept-most-likely-explanation"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-recursive-filtering.md"
+    },
+    "concept-state-prediction": {
+      "id": "concept-state-prediction",
+      "type": "Study Concept",
+      "title": "Prediction",
+      "description": "Computing the posterior over a future state by applying the transition model recursively without new evidence.",
+      "paragraphs": [
+        {
+          "text": "Prediction computes the posterior distribution over a future state given all evidence to date, for example the probability of rain three days from now.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-3"
+            }
+          ]
+        },
+        {
+          "text": "Prediction is essentially filtering without the addition of new evidence: at every time step only prediction is performed and no update occurs, applying the transition model recursively.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-12"
+            }
+          ]
+        },
+        {
+          "text": "The more uncertainty there is, the shorter the mixing time, and the more the future is obscured.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-13"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-recursive-filtering",
+        "concept-smoothing"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-state-prediction.md"
+    },
+    "concept-smoothing": {
+      "id": "concept-smoothing",
+      "type": "Study Concept",
+      "title": "Smoothing",
+      "description": "Computing the posterior distribution over a past state given all evidence to date.",
+      "paragraphs": [
+        {
+          "text": "Smoothing computes the posterior distribution over a past state given all the evidence to date, for example the probability that it rained last Wednesday.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-4"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-recursive-filtering",
+        "concept-most-likely-explanation"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-smoothing.md"
+    },
+    "concept-most-likely-explanation": {
+      "id": "concept-most-likely-explanation",
+      "type": "Study Concept",
+      "title": "Most Likely Explanation",
+      "description": "Finding the most probable sequence of states to have generated a given sequence of observations.",
+      "paragraphs": [
+        {
+          "text": "Given a sequence of observations, the most likely explanation is the sequence of states most likely to have generated those observations; e.g. if the umbrella appears on each of the first three days and is absent on the fourth, the most likely explanation is that it rained on the first three days and did not rain on the fourth.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-4"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-smoothing"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-most-likely-explanation.md"
+    },
+    "concept-kalman-filter": {
+      "id": "concept-kalman-filter",
+      "type": "Study Concept",
+      "title": "Kalman Filter",
+      "description": "A recursive state estimator for noisy continuous systems whose estimate confidence improves as variance decreases.",
+      "paragraphs": [
+        {
+          "text": "A Kalman filter tracks the state of a noisy Newtonian system, and the lower the variance the higher the confidence about the estimate.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-11"
+            }
+          ]
+        },
+        {
+          "text": "Kalman filtering has a subroutine of recursive least-squares that updates states out of a continuum.",
+          "evidence": [
+            {
+              "source": "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7",
+              "id": "563a8ca188ef73d6-11"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-recursive-filtering"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-kalman-filter.md"
+    },
+    "concept-hidden-markov-model": {
+      "id": "concept-hidden-markov-model",
+      "type": "Study Concept",
+      "title": "Hidden Markov Model",
+      "description": "A temporal probabilistic model in which state variable values are the possible states of the world and evidence variables may be discrete or continuous.",
+      "paragraphs": [
+        {
+          "text": "In a hidden Markov model the values of the state variable are the possible states of the world, and there can be many evidence variables, both discrete and continuous; multiple variables can be combined into a vector treated as a single variable.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-2"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-recursive-filtering",
+        "concept-smoothing",
+        "concept-most-likely-explanation"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-hidden-markov-model.md"
+    },
+    "concept-transition-model": {
+      "id": "concept-transition-model",
+      "type": "Study Concept",
+      "title": "Transition Model",
+      "description": "The model specifying how the state of the world evolves over time, used by prediction in an HMM.",
+      "paragraphs": [
+        {
+          "text": "The hidden Markov model specifies a transition model, and multiple variables in the model can be combined into a vector seen as a single variable.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-2"
+            }
+          ]
+        },
+        {
+          "text": "In the robot localization formulation, the transition model assumes a uniform distribution of the robot's starting location, with the distribution nonzero only for the 42 valid starting squares, and the robot is equally likely to move to any adjacent square.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-9"
+            },
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-8"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-hidden-markov-model",
+        "concept-sensor-model"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-transition-model.md"
+    },
+    "concept-sensor-model": {
+      "id": "concept-sensor-model",
+      "type": "Study Concept",
+      "title": "Sensor Model",
+      "description": "The observation model relating evidence variables to hidden states, expressible as a diagonal observation matrix under independent sensor errors.",
+      "paragraphs": [
+        {
+          "text": "The HMM observation model can be written as an observation matrix, and the sensor model assumes errors occur independently for the four sensors, giving a diagonal observation matrix.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-3"
+            },
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-10"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-transition-model",
+        "concept-hidden-markov-model"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-sensor-model.md"
+    },
+    "concept-matrix-filtering": {
+      "id": "concept-matrix-filtering",
+      "type": "Study Concept",
+      "title": "Matrix Formulation of Filtering",
+      "description": "Rewriting the pointwise products of the filtering recursion as matrix products involving the transition and observation matrices.",
+      "paragraphs": [
+        {
+          "text": "Filtering can be formulated in matrix form by rewriting the pointwise products of the filtering equation as matrix products, using the matrix transpose and the matrix product.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-4"
+            }
+          ]
+        },
+        {
+          "text": "In the localization task, the posterior distribution over locations is computed with the filtering equation.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-11"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-recursive-filtering",
+        "concept-matrix-smoothing"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-matrix-filtering.md"
+    },
+    "concept-matrix-smoothing": {
+      "id": "concept-matrix-smoothing",
+      "type": "Study Concept",
+      "title": "Matrix Formulation of Smoothing",
+      "description": "Writing the smoothing recursion in matrix form, with improvements allowing smoothing in constant space.",
+      "paragraphs": [
+        {
+          "text": "Smoothing can be expressed in matrix form as a matrix formulation of the backward message computation.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-5"
+            }
+          ]
+        },
+        {
+          "text": "Complexity improvements to the matrix smoothing computation allow smoothing to be carried out in constant space, independent of the length of the sequence.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-6"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-smoothing",
+        "concept-matrix-filtering"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-matrix-smoothing.md"
+    },
+    "concept-hmm-robot-localization": {
+      "id": "concept-hmm-robot-localization",
+      "type": "Study Concept",
+      "title": "HMM Robot Localization",
+      "description": "Applying HMM filtering, smoothing and Viterbi analysis to locate a robot moving among obstacles with noisy NESW sensors.",
+      "paragraphs": [
+        {
+          "text": "The localization task originally gave the robot a single Move action and a perfect sensor reporting whether obstacles are immediately to the north, east, south, and west; the HMM formulation makes it more realistic by allowing noise in sensing obstacles and by making the robot equally likely to move to any adjacent square.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-7"
+            },
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-8"
+            }
+          ]
+        },
+        {
+          "text": "The robot can also use smoothing to work out where it was at a given past time; localization error is measured as the Manhattan distance from the true location, and under this setup the robot is lost.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-13"
+            }
+          ]
+        },
+        {
+          "text": "The Viterbi path error is measured as the average Manhattan distance of states on the Viterbi path (the most likely explanation) from the corresponding states on the true path, and the robot is lost by this measure as well.",
+          "evidence": [
+            {
+              "source": "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f",
+              "id": "eb98b35156c8e18e-14"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "concept-hidden-markov-model",
+        "concept-smoothing",
+        "concept-most-likely-explanation"
+      ],
+      "path": "wiki/probabilistic-temporal-models/concept-hmm-robot-localization.md"
+    }
+  },
+  "sources": {
+    "72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86": {
+      "name": "4. uninformed search.pptx",
+      "path": "raw/72c7defd0d824fdf113193ef799f29e619772564cea509cabcad24808c2bba86.pptx",
+      "locations": {
+        "72c7defd0d824fdf-1": "slide 1",
+        "72c7defd0d824fdf-2": "slide 2",
+        "72c7defd0d824fdf-3": "slide 3",
+        "72c7defd0d824fdf-4": "slide 4",
+        "72c7defd0d824fdf-5": "slide 4 notes",
+        "72c7defd0d824fdf-6": "slide 5",
+        "72c7defd0d824fdf-7": "slide 6",
+        "72c7defd0d824fdf-8": "slide 6 notes",
+        "72c7defd0d824fdf-9": "slide 7",
+        "72c7defd0d824fdf-10": "slide 8",
+        "72c7defd0d824fdf-11": "slide 9",
+        "72c7defd0d824fdf-12": "slide 10",
+        "72c7defd0d824fdf-13": "slide 11",
+        "72c7defd0d824fdf-14": "slide 11 notes",
+        "72c7defd0d824fdf-15": "slide 12",
+        "72c7defd0d824fdf-16": "slide 13",
+        "72c7defd0d824fdf-17": "slide 14",
+        "72c7defd0d824fdf-18": "slide 14 notes",
+        "72c7defd0d824fdf-19": "slide 15",
+        "72c7defd0d824fdf-20": "slide 16",
+        "72c7defd0d824fdf-21": "slide 17",
+        "72c7defd0d824fdf-22": "slide 18",
+        "72c7defd0d824fdf-23": "slide 19",
+        "72c7defd0d824fdf-24": "slide 19 notes",
+        "72c7defd0d824fdf-25": "slide 20",
+        "72c7defd0d824fdf-26": "slide 21",
+        "72c7defd0d824fdf-27": "slide 22",
+        "72c7defd0d824fdf-28": "slide 22 notes",
+        "72c7defd0d824fdf-29": "slide 23",
+        "72c7defd0d824fdf-30": "slide 24",
+        "72c7defd0d824fdf-31": "slide 25",
+        "72c7defd0d824fdf-32": "slide 26",
+        "72c7defd0d824fdf-33": "slide 27",
+        "72c7defd0d824fdf-34": "slide 28",
+        "72c7defd0d824fdf-35": "slide 29"
+      }
+    },
+    "f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997": {
+      "name": "16. backtracking & local search.pptx",
+      "path": "raw/f0fe0d2e0d16935a639b7b33a68ac92469f90bd2ae69bcce5f58ed7c9d15d997.pptx",
+      "locations": {
+        "f0fe0d2e0d16935a-1": "slide 1",
+        "f0fe0d2e0d16935a-2": "slide 2",
+        "f0fe0d2e0d16935a-3": "slide 3",
+        "f0fe0d2e0d16935a-4": "slide 4",
+        "f0fe0d2e0d16935a-5": "slide 5",
+        "f0fe0d2e0d16935a-6": "slide 6",
+        "f0fe0d2e0d16935a-7": "slide 7",
+        "f0fe0d2e0d16935a-8": "slide 8",
+        "f0fe0d2e0d16935a-9": "slide 9",
+        "f0fe0d2e0d16935a-10": "slide 10",
+        "f0fe0d2e0d16935a-11": "slide 11",
+        "f0fe0d2e0d16935a-12": "slide 12",
+        "f0fe0d2e0d16935a-13": "slide 13",
+        "f0fe0d2e0d16935a-14": "slide 14",
+        "f0fe0d2e0d16935a-15": "slide 15",
+        "f0fe0d2e0d16935a-16": "slide 16",
+        "f0fe0d2e0d16935a-17": "slide 17",
+        "f0fe0d2e0d16935a-18": "slide 18",
+        "f0fe0d2e0d16935a-19": "slide 19",
+        "f0fe0d2e0d16935a-20": "slide 20",
+        "f0fe0d2e0d16935a-21": "slide 21",
+        "f0fe0d2e0d16935a-22": "slide 22"
+      }
+    },
+    "5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6": {
+      "name": "26. Markov chains.pptx",
+      "path": "raw/5cb6a70ea1c586a2a1ebd01c6617a16ba8b29f78f6c060bf86200b02e8b32fc6.pptx",
+      "locations": {
+        "5cb6a70ea1c586a2-1": "slide 1",
+        "5cb6a70ea1c586a2-2": "slide 2",
+        "5cb6a70ea1c586a2-3": "slide 3",
+        "5cb6a70ea1c586a2-4": "slide 4",
+        "5cb6a70ea1c586a2-5": "slide 5",
+        "5cb6a70ea1c586a2-6": "slide 6",
+        "5cb6a70ea1c586a2-7": "slide 7",
+        "5cb6a70ea1c586a2-8": "slide 8",
+        "5cb6a70ea1c586a2-9": "slide 9",
+        "5cb6a70ea1c586a2-10": "slide 10",
+        "5cb6a70ea1c586a2-11": "slide 11",
+        "5cb6a70ea1c586a2-12": "slide 12"
+      }
+    },
+    "563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7": {
+      "name": "28. filtering.pptx",
+      "path": "raw/563a8ca188ef73d63f05cd0bc676410538580df7567b0a46ff691ddbbba4b4f7.pptx",
+      "locations": {
+        "563a8ca188ef73d6-1": "slide 1",
+        "563a8ca188ef73d6-2": "slide 2",
+        "563a8ca188ef73d6-3": "slide 3",
+        "563a8ca188ef73d6-4": "slide 4",
+        "563a8ca188ef73d6-5": "slide 5",
+        "563a8ca188ef73d6-6": "slide 6",
+        "563a8ca188ef73d6-7": "slide 7",
+        "563a8ca188ef73d6-8": "slide 8",
+        "563a8ca188ef73d6-9": "slide 9",
+        "563a8ca188ef73d6-10": "slide 10",
+        "563a8ca188ef73d6-11": "slide 11",
+        "563a8ca188ef73d6-12": "slide 12",
+        "563a8ca188ef73d6-13": "slide 13"
+      }
+    },
+    "eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f": {
+      "name": "30. hidden Markov models.pptx",
+      "path": "raw/eb98b35156c8e18e4454b968d661888563b4ed3524d0e2ee2e54de14a355010f.pptx",
+      "locations": {
+        "eb98b35156c8e18e-1": "slide 1",
+        "eb98b35156c8e18e-2": "slide 2",
+        "eb98b35156c8e18e-3": "slide 3",
+        "eb98b35156c8e18e-4": "slide 4",
+        "eb98b35156c8e18e-5": "slide 5",
+        "eb98b35156c8e18e-6": "slide 6",
+        "eb98b35156c8e18e-7": "slide 7",
+        "eb98b35156c8e18e-8": "slide 8",
+        "eb98b35156c8e18e-9": "slide 9",
+        "eb98b35156c8e18e-10": "slide 10",
+        "eb98b35156c8e18e-11": "slide 11",
+        "eb98b35156c8e18e-12": "slide 12",
+        "eb98b35156c8e18e-13": "slide 13",
+        "eb98b35156c8e18e-14": "slide 14"
+      }
+    }
+  }
+}
