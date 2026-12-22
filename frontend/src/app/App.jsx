@@ -8,6 +8,7 @@ import { ImportDialog, LinkDialog } from '../features/imports/ImportDialogs';
 import { Chat } from '../features/reviews/Chat';
 import { Reviews } from '../features/reviews/Reviews';
 import { CourseSettings, Models, StudyFile } from '../features/settings/Settings';
+import { StorageSettings, StorageSetup } from '../features/settings/Storage';
 import { Library, PageDialog, SearchWiki } from '../features/wiki/Library';
 import { useOperation } from '../hooks/operations';
 import { navigate, route } from './routes';
@@ -16,6 +17,20 @@ import { courseSections, Sidebar } from './Sidebar';
 const TopicChat = lazy(() => import('../features/study/TopicChat').then(module => ({ default: module.TopicChat })));
 
 export function App() {
+  const storage = useOperation('storage.status');
+  const reload = storage.reload;
+
+  useEffect(() => {
+    window.addEventListener('storage-unavailable', reload);
+    return () => window.removeEventListener('storage-unavailable', reload);
+  }, [reload]);
+
+  if (storage.data?.ready) return <StudyApp storage={storage.data} />;
+  if (storage.data) return <StorageSetup storage={storage.data} update={storage.setData} />;
+  return <main className="mx-auto max-w-xl p-6"><Pending state={storage}>{() => null}</Pending></main>;
+}
+
+function StudyApp({ storage }) {
   const [current, setCurrent] = useState(route);
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
@@ -66,6 +81,8 @@ export function App() {
   let content;
   if (current.section === 'models') {
     content = <Models status={status} />;
+  } else if (current.section === 'storage') {
+    content = <StorageSettings storage={storage} />;
   } else if (current.course && !courses.data) {
     content = <Pending state={courses}>{() => null}</Pending>;
   } else if (current.course && !course) {
@@ -119,13 +136,14 @@ export function App() {
     <div className="min-w-0">
       <header className="flex min-h-17 flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-3 sm:px-7 lg:px-9">
         <nav className="flex flex-wrap items-center gap-2 text-sm" aria-label="Breadcrumb">
-          <a href="#" className={course || current.section === 'models' ? 'text-link' : 'font-semibold'}>Courses</a>
+          <a href="#" className={current.section === 'courses' ? 'font-semibold' : 'text-link'}>Courses</a>
           {course && <>
             <ChevronRight className="size-3 text-muted" aria-hidden="true" />
             <a href={`#${course.id}/classes`} className="max-w-56 truncate font-medium">{course.name}</a>
             {sectionName && current.section !== 'classes' && <><ChevronRight className="size-3 text-muted" aria-hidden="true" /><span>{sectionName}</span></>}
           </>}
           {current.section === 'models' && <><ChevronRight className="size-3 text-muted" aria-hidden="true" /><span>Models &amp; logs</span></>}
+          {current.section === 'storage' && <><ChevronRight className="size-3 text-muted" aria-hidden="true" /><span>Storage</span></>}
         </nav>
         {course && <div className="flex flex-wrap gap-2">
           {current.section === 'chat' && current.classId && <Button variant="ghost" onClick={() => openFile('prompt')}>Teaching strategy</Button>}

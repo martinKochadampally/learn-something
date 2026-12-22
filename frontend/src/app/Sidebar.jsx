@@ -1,4 +1,4 @@
-import { Activity, BookOpen, GraduationCap, Layers3, MessageSquare, RefreshCw, Search, Settings } from 'lucide-react';
+import { Activity, BookOpen, FolderOpen, GraduationCap, Layers3, MessageSquare, RefreshCw, Search, Settings } from 'lucide-react';
 
 export const courseSections = [
   ['classes', 'Classes', MessageSquare],
@@ -25,6 +25,9 @@ export function Sidebar({ current, course }) {
       <div className="grid grid-cols-2 gap-1 lg:flex lg:flex-col">
         <a href="#" className={`nav-item ${current.section === 'courses' ? 'nav-active' : ''}`} aria-current={current.section === 'courses' ? 'page' : undefined}>
           <Layers3 className="size-4 shrink-0" aria-hidden="true" /> Courses
+        </a>
+        <a href="#storage" className={`nav-item ${current.section === 'storage' ? 'nav-active' : ''}`} aria-current={current.section === 'storage' ? 'page' : undefined}>
+          <FolderOpen className="size-4 shrink-0" aria-hidden="true" /> Storage
         </a>
         <a href="#models" className={`nav-item lg:hidden ${current.section === 'models' ? 'nav-active' : ''}`} aria-current={current.section === 'models' ? 'page' : undefined}>
           <Activity className="size-4 shrink-0" aria-hidden="true" /> Models &amp; logs

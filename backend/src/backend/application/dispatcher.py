@@ -53,6 +53,8 @@ class OperationDispatcher:
         self.base_settings = settings
         self.settings = settings
         directory = library if library is not None else settings.library_path
+        if directory is None:
+            raise ValueError("Choose a course library directory.")
         self.catalog = Catalog(directory.expanduser())
         self.previews = Previews(self.catalog)
         self.last_run = None

@@ -12,6 +12,7 @@ import httpx2
 from langchain_core.messages import AIMessage
 from pydantic import ValidationError
 
+from backend import settings as settings_module
 from backend.models.providers import command_model
 from backend.models.validation import ModelInput
 from backend.settings import Settings
@@ -23,20 +24,27 @@ class ProviderTest(TestCase):
         self.run = Mock()
         self.run.record_call.return_value = "call-1"
 
-    def test_dotenv_discovery_from_repository_root(self):
+    def test_dotenv_discovery_from_source_and_installed_package(self):
         root = Path(self.enterContext(TemporaryDirectory()))
-        previous = Path.cwd()
-        self.addCleanup(os.chdir, previous)
-        os.chdir(root)
-        (root / "backend").mkdir()
-        (root / "backend/.env").write_text("PRIMARY_MODEL=deepseek\nSECONDARY_MODEL=ollama\n")
-        self.assertEqual(Settings().model_for("primary"), ("deepseek", "deepseek-flash"))
-
+        backend = root / "backend"
+        backend.mkdir()
+        (backend / "pyproject.toml").touch()
+        (backend / ".env").write_text("SECONDARY_MODEL=ollama\n")
         (root / ".env").write_text("PRIMARY_MODEL=openai\n")
-        self.assertIsNone(Settings().secondary_model)
-        self.assertEqual(Settings().model_for("primary"), ("openai", "gpt-5-mini"))
-        with patch.dict(os.environ, PRIMARY_MODEL="ollama:custom"):
-            self.assertEqual(Settings().model_for("primary"), ("ollama", "custom"))
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(backend)
+
+        for package in ("src", ".venv/lib/python3.12/site-packages"):
+            with self.subTest(package=package):
+                module_file = backend / package / "backend/settings.py"
+                with patch.object(settings_module, "__file__", str(module_file)):
+                    env_file = settings_module._default_env_file()
+                self.assertEqual(env_file, (root / ".env").resolve())
+                with patch.dict(Settings.model_config, env_file=env_file):
+                    self.assertIsNone(Settings().secondary_model)
+                    self.assertEqual(Settings().model_for("primary"), ("openai", "gpt-5-mini"))
+                    with patch.dict(os.environ, PRIMARY_MODEL="ollama:custom"):
+                        self.assertEqual(Settings().model_for("primary"), ("ollama", "custom"))
 
     def hosted(self, name, **credentials):
         settings = Settings(_env_file=None, primary_model=f"{name}:{name}-test", **credentials)
