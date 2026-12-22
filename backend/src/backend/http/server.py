@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 from pydantic import ValidationError
 
-from ..application.dispatcher import OperationDispatcher
+from ..application.browser_storage import BrowserStorage
 from ..settings import Settings
 
 
@@ -198,7 +198,7 @@ def main(argv=None):
     parser.add_argument("--static", type=Path, required=True, help="Vite build directory")
     args = parser.parse_args(argv)
     try:
-        operations = OperationDispatcher(Settings(), args.library)
+        operations = BrowserStorage(Settings(), args.library)
     except ValidationError as error:
         fields = ", ".join(sorted({str(item["loc"][0]).upper() for item in error.errors(include_input=False)}))
         print(f"Check the backend configuration for {fields}.", file=sys.stderr)

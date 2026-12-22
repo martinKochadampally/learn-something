@@ -1,29 +1,39 @@
 # Learn Something
 
-Learn Something turns lecture PDFs and PowerPoint decks into a cited Markdown wiki. Study each topic in the browser with worked examples, inline algorithm traces, and timed quizzes. The tutor uses your answers to shape the next explanation and saves progress in your course library.
+Learn Something is a locally run study application that turns lecture PDFs and PowerPoint decks into searchable Markdown wikis. Students can trace concepts back to their source materials, work through topics with an AI tutor, and track their progress across study sessions.
 
-## Run locally
+## Current capabilities
 
-Install Python 3.12 or newer, uv, and Node.js 22.12 or newer. Run this command from the repository root.
+- **Course library.** Import lecture materials to create a course or link an existing wiki. Preview wiki changes before adding new materials.
+- **Topic tutoring.** Work through examples, inline algorithm traces, and timed quizzes. The tutor adapts its explanations based on student answers and saves progress in the course library.
+- **Search and review.** Find cited passages with **Search**, ask course questions with **Ask wiki**, and practice due concepts in **Reviews**.
+
+Topic chats use the selected wiki page and can draw on excerpts from up to four completed topics in the same class when preparing a lesson. Use **Search wiki** for course-wide lookup. Class chat also searches the wiki when it starts a lesson.
+
+## Local setup
+
+**Prerequisites** · Python 3.12 or newer, uv, and Node.js 22.12 or newer.
+
+From the repository root, run the following command to install the locked dependencies, build the browser app, and start the local server.
 
 ```bash
 ./run
 ```
 
-The script installs the locked backend and frontend dependencies, builds the browser app, and starts the local web server. Open the app at the address below. In a fresh setup, configure a model provider before importing a lecture or starting a chat. Use **New course** to import a lecture or **Link existing wiki** to open a course you already have. [Open Learn Something](http://127.0.0.1:8765) · [Model configuration](backend/README.md#setup)
+1. Open the app. On first launch, choose a folder for your study files or accept the default app data folder. [Open Learn Something on port 8765](http://127.0.0.1:8765) · [Storage and browser setup](frontend/README.md#build-and-launch)
+2. Configure a model provider before importing a lecture or starting a chat. Use the root `.env.example` as the template for your local `.env` file. [Model configuration](backend/README.md#setup)
+3. Choose **New course** to import a lecture or **Link existing wiki** to open an existing course. [Browser study guide](frontend/README.md#study)
 
-Pass `--port 8766` to use a different port or `--library /path/to/library` to use a different course library for that run. Press **Ctrl+C** to stop the server.
+Use `./run --port 8766` to change the port or `./run --library /path/to/library` to select a different course library for one run. Press **Ctrl+C** to stop the server.
 
-## Topic chats and wiki access
+## Repository structure
 
-Each topic chat reads the selected wiki page and can receive excerpts from up to four completed topics in the same class for recall. This context is supplied when the tutor prepares a lesson. For on-demand lookup across the course, open **Search wiki** and use **Search** or **Ask wiki**. The older class chat also searches the wiki when it starts a lesson.
+- `frontend/` contains the React browser app. [Frontend development guide](frontend/README.md#develop)
+- `backend/` contains the Python API, wiki compiler, tutoring logic, and CLI. [Backend and CLI guide](backend/README.md)
+- `docs/` contains feature plans, design references, and archived project documentation. [Documentation index](docs/README.md)
 
-## Possible future feature
+## Next version
 
-- **On-demand wiki search in topic chats.** Give the tutor access to the existing wiki search so it can look up prerequisites, definitions, or related concepts when the selected page leaves a gap. The lesson could link to the pages it used while staying focused on the selected topic.
+The proposed topic chat experience uses shorter explanations, student-led follow-up, and optional checks for understanding. [Adaptive topic teaching inception brief](docs/adaptive-topic-teaching-inception.md)
 
-## Project guides
-
-- [Browser setup and development](frontend/README.md)
-- [Backend configuration and scriptable commands](backend/README.md)
-- [Project plans and historical documentation](docs/README.md)
+On-demand wiki search in topic chats is also under consideration. It would let the tutor retrieve and cite prerequisites, definitions, and related concepts when the selected topic page leaves a gap.

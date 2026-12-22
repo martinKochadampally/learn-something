@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import cast, Literal
 
 from pydantic import field_validator, PositiveInt, SecretStr
-from pydantic_settings import BaseSettings, DotEnvSettingsSource, SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 Provider = Literal["deepseek", "openai", "ollama"]
@@ -17,9 +17,17 @@ _DEFAULT_MODELS = {
 }
 
 
+def _default_env_file() -> Path:
+    # Both the source tree and the project's non-editable virtualenv are inside the checkout.
+    for directory in Path(__file__).resolve().parents:
+        if (directory / "backend/pyproject.toml").is_file():
+            return directory / ".env"
+    return Path(".env")
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env", env_file_encoding="utf-8", env_ignore_empty=True, extra="ignore",
+        env_file=_default_env_file(), env_file_encoding="utf-8", env_ignore_empty=True, extra="ignore",
     )
 
     primary_model: str | None = None
@@ -33,19 +41,8 @@ class Settings(BaseSettings):
     max_pages_per_folder: PositiveInt = 20
     deepseek_api_key: SecretStr | None = None
     openai_api_key: SecretStr | None = None
-    library_path: Path = Path.home() / ".local/share/llm-wiki"
+    library_path: Path | None = None
     usage_log_path: Path = Path.home() / ".local/state/llm-wiki/usage.jsonl"
-
-    @classmethod
-    def settings_customise_sources(cls, settings_cls, init_settings, env_settings,
-                                   dotenv_settings, file_secret_settings):
-        # Running from the repository root should use the backend's dotenv
-        # file when there is no dotenv file in the working directory.
-        if dotenv_settings.env_file == ".env" and not Path(".env").is_file():
-            candidate = Path("backend/.env")
-            if candidate.is_file():
-                dotenv_settings = DotEnvSettingsSource(settings_cls, env_file=candidate)
-        return init_settings, env_settings, dotenv_settings, file_secret_settings
 
     @field_validator("primary_model", "secondary_model")
     @classmethod
@@ -68,6 +65,6 @@ class Settings(BaseSettings):
         role = self.configured_role(role)
         selection = self.primary_model if role == "primary" else self.secondary_model
         if selection is None:
-            raise ValueError("Set PRIMARY_MODEL or SECONDARY_MODEL in .env, backend/.env, or the environment.")
+            raise ValueError("Set PRIMARY_MODEL or SECONDARY_MODEL in the project root .env or the environment.")
         provider, _, model = selection.partition(":")
         return cast(Provider, provider), model.strip() or _DEFAULT_MODELS[provider]

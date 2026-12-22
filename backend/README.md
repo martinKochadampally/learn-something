@@ -14,7 +14,7 @@ source .venv/bin/activate
 llm-wiki init ./biology
 ```
 
-For a fresh setup, copy `backend/.env.example` to `backend/.env` from the repository root and fill in your model settings. The browser server and Python commands read `.env` in the working directory first and fall back to `backend/.env`. Git ignores `.env`. Exported environment variables take precedence.
+For a fresh setup, copy `.env.example` to `.env` in the repository root and fill in your model settings. The browser server and Python commands installed in the project's virtual environment use this file regardless of the working directory. Git ignores `.env`. Exported environment variables take precedence.
 
 ```dotenv
 PRIMARY_MODEL=deepseek:deepseek-flash
@@ -96,7 +96,7 @@ llm-wiki --json ingest ./biology lecture-01.pdf --dry-run
 
 The `usage` object contains known `input_tokens`, `output_tokens`, `total_tokens`, `attempts`, `incomplete_calls`, and a `by_model` breakdown. An answer includes both local retrieval and answer generation. A duplicate import makes zero calls. A timeout can leave the number of tokens unknown. In that case the attempt still counts, and the totals represent only known usage. Cached and reasoning counts, when present, are part of the totals.
 
-Successful ingests add a usage line to the wiki's `log.md`. Operational events also go to `~/.local/state/llm-wiki/usage.jsonl`. Set `USAGE_LOG_PATH` in the environment or the local dotenv file to choose another location outside the wiki. Each JSON line carries a UTC timestamp and a run ID. Model attempts record their operation, provider, model, duration and reported usage. Diagnostics reference the original attempt. Dry runs and failed operations are logged even when no wiki changes are committed.
+Successful ingests add a usage line to the wiki's `log.md`. The CLI writes operational events to `~/.local/state/llm-wiki/usage.jsonl` by default. The browser writes to `usage.jsonl` in its selected study folder. Set `USAGE_LOG_PATH` in the environment or the root dotenv file to override either default. Each JSON line carries a UTC timestamp and a run ID. Model attempts record their operation, provider, model, duration and reported usage. Diagnostics reference the original attempt. Dry runs and failed operations are logged even when no wiki changes are committed.
 
 ## Output and exit codes
 

@@ -12,7 +12,11 @@ Install Node.js 22.12 or newer, Python 3.12 or newer, and uv. Run this command f
 
 Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Set up your model providers before creating a course or sending a tutoring message. [Backend and model setup](../backend/README.md)
 
-The app uses the existing study library at `~/.local/share/llm-wiki`. Set `LIBRARY_PATH` in the backend configuration or pass `./run --library /path/to/library` for one run. Use `--port` to choose a different local port.
+On first launch, choose a folder for your study files or accept the default. The default is `~/Library/Application Support/Learn Something` on macOS and `$XDG_DATA_HOME/learn-something` on Linux, with `~/.local/share/learn-something` as the Linux fallback. An existing library with courses or links at `~/.local/share/llm-wiki` opens automatically. The app remembers its library and displays the active path under **Storage**. If the saved folder becomes unavailable, reconnect it and retry or select a different folder.
+
+Managed courses keep imported originals, wiki pages, and study activity together under `courses/` in the chosen folder. Linked wikis continue to store their files in their own directories. The browser writes its operational log to `usage.jsonl` in the library by default.
+
+Pass `./run --library /path/to/library` to choose a folder for one run. `LIBRARY_PATH` in the backend configuration takes precedence over the saved choice. Use `--port` to choose a different local port.
 
 ## Study
 

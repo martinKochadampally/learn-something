@@ -5,6 +5,7 @@ async function read(response) {
   if (reply?.error) {
     const error = new Error(reply.error.message);
     error.code = reply.error.code;
+    if (error.code === 'storage_unavailable') window.dispatchEvent(new Event('storage-unavailable'));
     throw error;
   }
   if (!response.ok || !reply?.result) {
